@@ -47,7 +47,7 @@ export class AdminDashboardComponent implements OnInit {
   tasksLoaded = false;
 
   usersCurrentPage = 0;
-  usersPageSize = 3;
+  usersPageSize = 4;
   usersTotalPages = 0;
   usersTotalElements = 0;
   isFirstPage = true;
@@ -267,13 +267,15 @@ deleteUserDirectly(userId: number, userName: string): void {
   }
 
   private initNotifications(): void {
-    this.notifications = [{
+    setTimeout(()=>{
+      this.notifications = [{
       id: '1',
       message: 'Welcome to Admin Dashboard',
       icon: 'info',
       timeAgo: 'Just now',
       read: false
     }];
+    })
     this.notificationsCount = 1;
   }
 

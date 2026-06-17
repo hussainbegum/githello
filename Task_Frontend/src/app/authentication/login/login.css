@@ -144,7 +144,6 @@
   cursor: not-allowed !important;
   box-shadow: none !important;
 }
-
 /* Spinner element style if loading is true */
 .spinner-border-custom {
   display: inline-block !important;

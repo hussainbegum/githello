@@ -280,20 +280,17 @@ changePassword(email: string, newPassword: string): Observable<any> {
       catchError(this.handleError)
     );
 }
-updateProfile(name: string, email: string): Observable<any> {
+  updateProfile(name: string, email: string): Observable<any> {
     const token = this.getToken();
     
     let headers = new HttpHeaders();
     if (token) {
       headers = headers.set('Authorization', `Bearer ${token}`);
     }
-
-    // FIXED: Changed endpoint to match your Spring Controller mapping precisely
     return this.http.post(`${this.apiUrl}/updateuserprofile`, { name, email }, { headers })
       .pipe(
         tap((res: any) => {
           if (typeof window !== 'undefined' && res) {
-            // Read current user state to pull the active role
             const currentStoredUser = localStorage.getItem(this.USER_KEY);
             let activeRole = '';
             
@@ -309,10 +306,9 @@ updateProfile(name: string, email: string): Observable<any> {
               id: 0,
               name: res.name || name,
               email: res.email || email,
-              role: res.role || activeRole // Explicitly retain your role structure
+              role: res.role || activeRole
             };
             
-            // Sync internal service state smoothly
             this.updateCurrentUserState(user);
           }
         }),
@@ -325,28 +321,28 @@ updateProfile(name: string, email: string): Observable<any> {
       this.currentUserSubject.next(updatedUser);
     }
   }
-updatePassword(email: string, newPassword: string): Observable<any> {
-  return this.http.post(
-    `${this.apiUrl}/update-password`,
-    { email, newPassword }
-  ).pipe(
-    tap(() => {
-      this.toastr.success('Password updated successfully', 'Success');
-      this.logout();
-    }),
-    catchError((err) => {
-      this.toastr.error(err.error?.error || err.message || 'Failed to update password', 'Error');
-      return this.handleError(err);
-    })
-  );
-}
 
-verifyCredentials(credentials: any): Observable<any> {
-  // Verify current password without altering local session
-  return this.http.post(`${this.apiUrl}/login`, credentials)
-    .pipe(
-      catchError(this.handleError)
+  updatePassword(email: string, newPassword: string): Observable<any> {
+    return this.http.post(
+      `${this.apiUrl}/update-password`,
+      { email, newPassword }
+    ).pipe(
+      tap(() => {
+        this.toastr.success('Password updated successfully', 'Success');
+        this.logout();
+      }),
+      catchError((err) => {
+        this.toastr.error(err.error?.error || err.message || 'Failed to update password', 'Error');
+        return this.handleError(err);
+      })
     );
-}
+  }
 
+  verifyCredentials(credentials: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/login`, credentials)
+      .pipe(
+        catchError(this.handleError)
+      );
+  }
+  
 }
